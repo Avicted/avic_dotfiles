@@ -1,6 +1,5 @@
 # --- Build artifacts / local backups (not for publishing) ---
 .config/nvim/lazy-lock.json
-.config/alacritty/alacritty.toml.backup
 
 # --- Discord is app state, not config. Not tracked. ---
 .config/discord/

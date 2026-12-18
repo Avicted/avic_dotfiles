@@ -29,10 +29,8 @@ if command -v atuin >/dev/null; then
   eval "$(atuin init zsh --disable-up-arrow)"
 fi
 
-export SSH_AUTH_SOCK=${XDG_RUNTIME_DIR}/ssh-agent.socket
-
 # typo fixes
-unalias gf
+unalias gf 2>/dev/null
 
 alias ll="ls -lah"
 alias lt="ls -halt"
@@ -49,16 +47,18 @@ alias pcr="make -f Makefile.pre-commit pre-commit-pr-run"
 
 # dotnet core schenanigans
 export DOTNET_ROOT=$HOME/.dotnet
-# export PATH=$PATH:$DOTNET_ROOT:$DOTNET_ROOT/tools
-export PATH="$HOME/.dotnet/tools:$PATH"
 export DOTNET_CLI_TELEMETRY_OPTOUT=1
 
-export PATH="$PATH:/opt/rocm/bin"
-export PATH="$PATH:/opt/cuda/bin"
-export PATH="$PATH:/home/avic/projects/external/aseprite/build/bin"
-export PATH="$HOME/opt/cross/bin:$PATH"
-export PATH="$HOME/.local/bin:$PATH"
-export PATH="$HOME/.bun/bin:$PATH"
+# PATH: keep entries unique, user bins first, GPU toolkits last.
+typeset -U path PATH
+path=(
+  "$HOME/go/bin"
+  "$HOME/.bun/bin"
+  "$HOME/.local/bin"
+  $path
+  /opt/rocm/bin
+  /opt/cuda/bin
+)
 
 lsgit() {
   for d in */; do

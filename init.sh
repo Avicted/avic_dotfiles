@@ -289,6 +289,7 @@ fi
 
 # --- Authored config (whole dir/file symlinks) -------------------------------
 link_authored ".zshrc"
+link_authored ".zshenv"
 link_authored ".config/MangoHud"
 link_authored ".config/alacritty"
 link_authored ".config/atuin"

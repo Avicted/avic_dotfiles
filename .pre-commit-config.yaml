@@ -38,12 +38,12 @@ repos:
         types: [shell]
         exclude_types: [zsh]
 
-      # shellcheck cannot parse zsh, so .zshrc gets a syntax check only.
+      # shellcheck cannot parse zsh, so .zshrc and .zshenv get a syntax check only.
       - id: zsh-syntax
         name: zsh -n (syntax)
         entry: zsh -n
         language: system
-        files: ^\.zshrc$
+        files: ^\.zsh(rc|env)$
 
       - id: hadolint
         name: hadolint

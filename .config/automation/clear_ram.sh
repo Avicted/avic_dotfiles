@@ -1,5 +1,5 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
 
-set -x
-
-sync; echo 3 | sudo tee /proc/sys/vm/drop_caches
+sync
+echo 3 | sudo tee /proc/sys/vm/drop_caches

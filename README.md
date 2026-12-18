@@ -56,7 +56,7 @@ To add a new config: copy it into the repo at its `~`-relative path, add it to
 Everything goes through `make`. Run it without arguments to get the menu.
 The quality gate is pre-commit running in Docker (`Dockerfile.pre-commit`), so
 Docker is the only thing it needs. It covers file hygiene, shellcheck, a `zsh -n`
-syntax check of `.zshrc`, hadolint and gitleaks.
+syntax check of `.zshrc` and `.zshenv`, hadolint and gitleaks.
 
 ```bash
 make hooks              # run the gate on every commit (and a history secret scan on push)
