@@ -1,5 +1,5 @@
 {
-  "cleanupPeriodDays": 99999,
+  "cleanupPeriodDays": 365,
   "env": {
     "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
     "CLAUDE_CODE_ATTRIBUTION_HEADER": "0"
@@ -11,7 +11,13 @@
   "permissions": {
     "allow": [
       "Bash(make)",
-      "Bash(python3 -c ' *)"
+      "Bash(python3 -c ' *)",
+      "Bash(make verify)",
+      "Bash(make test)",
+      "Bash(make check)",
+      "Bash(make format-check)",
+      "Bash(make analyze)",
+      "Bash(pkg-config *)"
     ],
     "deny": [
       "Bash(git push*)",
@@ -33,7 +39,6 @@
   },
   "enabledPlugins": {
     "clangd-lsp@claude-plugins-official": true,
-    "mattpocock-skills@mattpocock": false,
     "gopls-lsp@claude-plugins-official": true,
     "rust-analyzer-lsp@claude-plugins-official": true
   },
