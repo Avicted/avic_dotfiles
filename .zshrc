@@ -70,3 +70,6 @@ lsgit() {
     printf "%-30s Last commit: %s\n" "$d" "$commit_info"
   done
 }
+
+# Prompt for ssh passphrases in the terminal, not via the Qt ksshaskpass helper
+export SSH_ASKPASS_REQUIRE=never
