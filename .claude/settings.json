@@ -6,7 +6,8 @@
   },
   "attribution": {
     "commit": "",
-    "pr": ""
+    "pr": "",
+    "sessionUrl": false
   },
   "permissions": {
     "allow": [
@@ -31,7 +32,26 @@
   },
   "model": "opus",
   "hooks": {
-    "PreToolUse": []
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/.claude/hooks/fifteen_minutes.py"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/.claude/hooks/fifteen_minutes.py"
+          }
+        ]
+      }
+    ]
   },
   "statusLine": {
     "type": "command",
