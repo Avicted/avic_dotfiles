@@ -290,6 +290,7 @@ fi
 # --- Authored config (whole dir/file symlinks) -------------------------------
 link_authored ".zshrc"
 link_authored ".zshenv"
+link_authored ".p10k.zsh"
 link_authored ".config/MangoHud"
 link_authored ".config/alacritty"
 link_authored ".config/atuin"
