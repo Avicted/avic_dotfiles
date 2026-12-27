@@ -69,6 +69,11 @@
             "type": "command",
             "command": "python3 ~/.claude/hooks/waiting_notice.py",
             "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "python3 ~/.claude/hooks/context_nudge.py",
+            "timeout": 10
           }
         ]
       }
